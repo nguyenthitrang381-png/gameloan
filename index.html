@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ai Là Triệu Phú - Môi Trường</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Tùy chỉnh CSS cho các hiệu ứng đặc biệt */
+        .clip-hexagon {
+            clip-path: polygon(5% 0%, 95% 0%, 100% 50%, 95% 100%, 5% 100%, 0% 50%);
+            -webkit-clip-path: polygon(5% 0%, 95% 0%, 100% 50%, 95% 100%, 5% 100%, 0% 50%);
+        }
+        
+        @keyframes bloom {
+            0% { transform: scale(0) rotate(-90deg); opacity: 0; }
+            60% { transform: scale(1.2) rotate(10deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        @keyframes progress {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+
+        .animate-bloom {
+            animation: bloom 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        .animate-progress {
+            animation: progress 5s linear forwards;
+        }
+
+        /* Ẩn hiện màn hình */
+        .screen {
+            display: none;
+        }
+        .screen.active {
+            display: flex;
+        }
+    </style>
+</head>
+<body class="bg-[#05180b] text-white font-sans overflow-x-hidden selection:bg-green-500 selection:text-white min-h-screen relative">
+
+    <!-- BACKGROUND EFFECTS -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150vw] h-[150vw] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-emerald-900/40 via-[#05180b]/90 to-[#05180b] opacity-80"></div>
+        
+        <svg class="absolute inset-0 w-full h-full opacity-5" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <pattern id="leaves" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+                   <path d="M20 20 Q25 10 30 20 T40 20" stroke="white" stroke-width="1" fill="none"/>
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#leaves)" />
+        </svg>
+
+        <!-- Decorative Trees -->
+        <div class="absolute bottom-0 left-0 right-0 flex justify-between items-end opacity-20 text-emerald-400">
+             <!-- Left Tree -->
+             <svg width="300" height="300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" class="-ml-20 translate-y-10"><path d="M10 10v.2A3 3 0 0 1 8.9 16v0H5v0h0a3 3 0 0 1-1-5.8V10a3 3 0 0 1 5.3-2.1"/><path d="M7 16v6"/><path d="M13 16v6"/><path d="M12 10v.2a3 3 0 0 1-.9 5.8v0h-3.1v0a3 3 0 0 1-1-5.8V10a3 3 0 0 1 5.3-2.1"/><path d="M20 10v.2a3 3 0 0 1-.9 5.8v0h-3.1v0a3 3 0 0 1-1-5.8V10a3 3 0 0 1 5.3-2.1"/><path d="M17 16v6"/></svg>
+             <!-- Center Tree (Desktop only) -->
+             <svg width="400" height="400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" class="translate-y-20 hidden md:block"><path d="M10 10v.2A3 3 0 0 1 8.9 16v0H5v0h0a3 3 0 0 1-1-5.8V10a3 3 0 0 1 5.3-2.1"/><path d="M7 16v6"/><path d="M13 16v6"/><path d="M12 10v.2a3 3 0 0 1-.9 5.8v0h-3.1v0a3 3 0 0 1-1-5.8V10a3 3 0 0 1 5.3-2.1"/><path d="M20 10v.2a3 3 0 0 1-.9 5.8v0h-3.1v0a3 3 0 0 1-1-5.8V10a3 3 0 0 1 5.3-2.1"/><path d="M17 16v6"/></svg>
+             <!-- Right Tree -->
+             <svg width="300" height="300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" class="-mr-20 translate-y-10"><path d="M10 10v.2A3 3 0 0 1 8.9 16v0H5v0h0a3 3 0 0 1-1-5.8V10a3 3 0 0 1 5.3-2.1"/><path d="M7 16v6"/><path d="M13 16v6"/><path d="M12 10v.2a3 3 0 0 1-.9 5.8v0h-3.1v0a3 3 0 0 1-1-5.8V10a3 3 0 0 1 5.3-2.1"/><path d="M20 10v.2a3 3 0 0 1-.9 5.8v0h-3.1v0a3 3 0 0 1-1-5.8V10a3 3 0 0 1 5.3-2.1"/><path d="M17 16v6"/></svg>
+        </div>
+
+        <!-- Floating Elements -->
+        <div class="absolute top-20 left-10 opacity-10 animate-bounce delay-700 text-green-300">
+             <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/></svg>
+        </div>
+        <div class="absolute top-1/3 right-10 opacity-10 animate-pulse text-green-400">
+             <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <div class="fixed top-0 left-0 right-0 p-4 flex justify-between items-center z-50 bg-gradient-to-b from-emerald-950/90 to-transparent">
+        <div class="flex items-center gap-3">
+            <div class="relative">
+                <div class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-gradient-to-br from-green-600 to-emerald-900 flex items-center justify-center border-2 border-yellow-400 shadow-[0_0_15px_rgba(52,211,153,0.5)] z-10 relative">
+                     <!-- Sprout Icon -->
+                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-yellow-200"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.2.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>
+                </div>
+                <div class="absolute inset-0 bg-green-400 rounded-full blur-md opacity-50 animate-pulse"></div>
+            </div>
+            <div class="hidden md:block">
+                <h1 class="font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-yellow-200 to-green-400 text-2xl uppercase tracking-wider drop-shadow-[0_2px_0_rgba(20,83,45,1)]">
+                    Ai Là Triệu Phú
+                </h1>
+            </div>
+        </div>
+        
+        <div class="flex items-center gap-4">
+            <button onclick="toggleSound()" id="sound-btn" class="p-3 rounded-full bg-emerald-900/30 hover:bg-emerald-800/50 backdrop-blur transition-all border border-emerald-500/20 cursor-pointer">
+                 <!-- Volume Icon (Will be updated by JS) -->
+                 <svg id="icon-vol-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-green-400"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                 <svg id="icon-vol-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-red-400 hidden"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" x2="17" y1="9" y2="15"/><line x1="17" x2="23" y1="9" y2="15"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <div class="container mx-auto px-4 min-h-screen flex flex-col justify-center items-center py-20 relative z-10">
+
+        <!-- WELCOME SCREEN -->
+        <div id="screen-welcome" class="screen active flex-col items-center text-center w-full">
+            <div class="relative mb-8 group cursor-pointer" onclick="startGame()">
+                <div class="w-48 h-48 md:w-64 md:h-64 bg-gradient-to-br from-emerald-600 to-emerald-900 rounded-full flex items-center justify-center border-[6px] border-emerald-200/50 shadow-[0_0_60px_rgba(16,185,129,0.4)] relative z-10 overflow-hidden">
+                    <div class="absolute inset-0 opacity-20 bg-emerald-800" style="background-image: url('data:image/svg+xml,%3Csvg width=\'20\' height=\'20\' viewBox=\'0 0 20 20\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cpath d=\'M1 1h2v2H1V1zm4 4h2v2H5V5zm4 4h2v2H9V9z\' fill=\'%23ffffff\' fill-opacity=\'0.4\'/%3E%3C/svg%3E');"></div>
+                    <svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-yellow-300 drop-shadow-[0_4px_4px_rgba(0,0,0,0.5)] w-24 h-24 md:w-32 md:h-32"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+                </div>
+                <div class="absolute inset-0 rounded-full bg-green-500 blur-xl opacity-20 group-hover:opacity-60 transition-opacity duration-500 animate-pulse"></div>
+            </div>
+            
+            <h1 class="text-4xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-b from-yellow-200 via-green-300 to-green-600 uppercase tracking-tighter mb-4 text-center" style="text-shadow: 0px 2px 0px #064e3b, 0px 4px 10px rgba(0,0,0,0.5)">
+                Ai Là Triệu Phú
+            </h1>
+            <p class="text-emerald-200 text-lg md:text-xl font-light tracking-wide mb-10 flex items-center justify-center gap-2">
+                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.2.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>
+                 Phiên bản: Môi trường & Thiên nhiên
+                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.2.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>
+            </p>
+            
+            <button onclick="startGame()" class="group relative px-12 py-5 bg-gradient-to-b from-green-600 to-emerald-800 rounded-full font-bold text-xl text-white shadow-[0_0_20px_rgba(16,185,129,0.4)] transition-all hover:scale-105 hover:shadow-[0_0_40px_rgba(16,185,129,0.6)] border border-green-400 cursor-pointer">
+                <span class="flex items-center gap-3 relative z-10">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    BẮT ĐẦU
+                </span>
+                <div class="absolute inset-0 rounded-full bg-white opacity-0 group-hover:opacity-20 transition-opacity"></div>
+            </button>
+        </div>
+
+        <!-- PLAYING SCREEN -->
+        <div id="screen-playing" class="screen flex-col items-center gap-6 w-full max-w-5xl">
+            <!-- Lifelines -->
+            <div class="flex gap-4 md:gap-6 mb-2">
+                <!-- 50:50 -->
+                <button id="btn-fifty" onclick="useFiftyFifty()" class="relative group w-16 h-12 md:w-20 md:h-14 flex items-center justify-center transition-all duration-300 hover:-translate-y-1 hover:drop-shadow-[0_0_10px_rgba(250,204,21,0.5)] cursor-pointer">
+                    <div class="absolute inset-0 bg-gradient-to-b from-emerald-900 to-black rounded-[50%] border border-emerald-600 group-hover:border-yellow-400 transition-colors"></div>
+                    <div class="relative z-10 font-bold text-yellow-500 text-xs">50:50</div>
+                </button>
+                <!-- Phone -->
+                <button id="btn-phone" onclick="usePhoneFriend()" class="relative group w-16 h-12 md:w-20 md:h-14 flex items-center justify-center transition-all duration-300 hover:-translate-y-1 hover:drop-shadow-[0_0_10px_rgba(250,204,21,0.5)] cursor-pointer">
+                    <div class="absolute inset-0 bg-gradient-to-b from-emerald-900 to-black rounded-[50%] border border-emerald-600 group-hover:border-yellow-400 transition-colors"></div>
+                    <div class="relative z-10"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-yellow-500"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+                </button>
+                <!-- Audience -->
+                <button id="btn-audience" onclick="useAskAudience()" class="relative group w-16 h-12 md:w-20 md:h-14 flex items-center justify-center transition-all duration-300 hover:-translate-y-1 hover:drop-shadow-[0_0_10px_rgba(250,204,21,0.5)] cursor-pointer">
+                    <div class="absolute inset-0 bg-gradient-to-b from-emerald-900 to-black rounded-[50%] border border-emerald-600 group-hover:border-yellow-400 transition-colors"></div>
+                    <div class="relative z-10"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-yellow-500"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+                </button>
+            </div>
+
+            <!-- Money Display -->
+            <div class="flex flex-col items-center">
+                <div class="text-emerald-400 font-bold uppercase tracking-[0.2em] text-sm mb-1 flex items-center gap-2">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg> 
+                    Câu hỏi số <span id="q-number">1</span> 
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+                </div>
+                <div id="money-display" class="text-3xl md:text-4xl font-black text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.6)] font-mono">
+                    200.000 ₫
+                </div>
+            </div>
+
+            <!-- Question Box -->
+            <div class="relative w-full px-4">
+                <div class="bg-gradient-to-b from-emerald-900 via-green-950 to-emerald-950 min-h-[140px] md:min-h-[180px] flex items-center justify-center p-8 md:p-12 text-center shadow-2xl relative z-10 border-t border-emerald-500/30 clip-hexagon">
+                    <div class="absolute inset-1 bg-transparent border-2 border-yellow-500/20 pointer-events-none clip-hexagon"></div>
+                    <span id="question-text" class="text-xl md:text-3xl font-medium text-white leading-relaxed drop-shadow-md">
+                        Nội dung câu hỏi sẽ hiện ở đây...
+                    </span>
+                </div>
+                <div class="absolute top-1/2 left-0 w-full h-[1px] bg-emerald-800 -z-0 hidden md:block"></div>
+            </div>
+
+            <!-- Answers Grid -->
+            <div id="options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4 w-full px-2 max-w-6xl">
+                <!-- Buttons generated by JS -->
+            </div>
+
+            <!-- Actions Area -->
+            <div id="actions-area" class="h-40 flex items-start justify-center w-full mt-4">
+                <!-- Dynamic Content -->
+            </div>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div id="screen-result" class="screen flex-col items-center justify-center w-full">
+            <div class="text-center animate-in zoom-in duration-500 bg-emerald-950/90 p-10 rounded-2xl border border-emerald-600 shadow-2xl backdrop-blur-xl max-w-lg w-full">
+                <div id="result-icon" class="text-8xl mb-6">🏆</div>
+                <h2 id="result-title" class="text-4xl font-black uppercase mb-2 text-yellow-400">
+                    KẾT QUẢ
+                </h2>
+                <div class="my-8 py-6 bg-black/40 rounded-lg border border-emerald-500/30">
+                    <p class="text-emerald-400 uppercase text-xs tracking-widest mb-2">Tiền thưởng bảo tồn</p>
+                    <p id="result-money" class="text-5xl font-mono font-bold text-green-400 drop-shadow-[0_0_10px_rgba(74,222,128,0.5)]">
+                        0 ₫
+                    </p>
+                </div>
+                <button onclick="startGame()" class="w-full py-4 bg-gradient-to-r from-green-700 to-emerald-600 hover:from-green-600 hover:to-emerald-500 rounded-lg font-bold text-white shadow-lg transition-all flex items-center justify-center gap-2 border border-emerald-400 cursor-pointer">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg> 
+                    CHƠI LẠI
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SIDEBAR MONEY LADDER -->
+    <div class="hidden xl:block fixed right-8 top-1/2 -translate-y-1/2 z-20">
+        <div class="bg-emerald-950/60 p-4 rounded-2xl border border-emerald-800 shadow-2xl backdrop-blur-md">
+            <ul id="money-ladder" class="flex flex-col-reverse gap-[2px]">
+                <!-- Generated by JS -->
+            </ul>
+        </div>
+    </div>
+
+    <!-- MODAL -->
+    <div id="modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/90 backdrop-blur-sm">
+        <div class="bg-emerald-950 border border-yellow-500/50 rounded-2xl p-6 max-w-md w-full shadow-[0_0_50px_rgba(0,0,0,0.8)] relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-yellow-500 to-transparent"></div>
+            <h3 id="modal-title" class="text-xl font-bold text-yellow-400 mb-6 text-center uppercase tracking-widest"></h3>
+            <div id="modal-body" class="text-gray-200 mb-6"></div>
+            <button onclick="closeModal()" class="w-full py-3 bg-emerald-800 hover:bg-emerald-700 border border-emerald-600 rounded-lg font-bold text-emerald-100 transition-colors cursor-pointer">
+                ĐÓNG CỬA SỔ
+            </button>
+        </div>
+    </div>
+
+    <!-- LOGIC SCRIPT -->
+    <script>
+        // --- DATA ---
+        const QUESTION_DATA = [
+          { id: 1, question: "Trong các hành động sau đây, hành động nào góp phần trực tiếp vào việc bảo vệ môi trường và giảm thiểu rác thải nhựa?", options: ["Sử dụng nhiều phân bón hóa học để tăng năng suất.", "Khai thác rừng lấy gỗ phục vụ sản xuất giấy.", "Sử dụng túi giấy thay cho túi nylon tại các cửa hàng.", "Nuôi tôm hùm quy mô lớn tại các eo biển, bãi tắm."], correctAnswer: 2, explanation: "Túi giấy dễ phân hủy, thay thế nhựa dùng một lần, giúp giảm thiểu rác thải khó phân hủy." },
+          { id: 2, question: "Việc người dân đốt rơm rạ sau mỗi vụ thu hoạch lúa gây ra hậu quả chính nào cho môi trường?", options: ["Làm màu mỡ thêm cho đất canh tác.", "Gây ô nhiễm không khí và ảnh hưởng đến đa dạng sinh học trong đất.", "Giúp tiêu diệt triệt để các loại sâu bệnh hại lúa.", "Tiết kiệm chi phí xử lý rác thải nông nghiệp."], correctAnswer: 1, explanation: "Khói bụi gây ô nhiễm không khí (CO2, bụi mịn PM2.5) và nhiệt độ cao làm chết vi sinh vật có lợi trong đất." },
+          { id: 3, question: "Hành vi 'Mua sừng tê giác làm thuốc; mua ngà voi để trưng bày' bị phê phán vì lý do gì?", options: ["Gây lãng phí tài chính cá nhân.", "Vi phạm pháp luật và đe dọa sự sinh tồn của các loài động vật hoang dã.", "Các sản phẩm này không có giá trị thẩm mỹ cao.", "Làm tăng chi phí vận chuyển hàng hóa quốc tế."], correctAnswer: 1, explanation: "Đây là hành vi tiếp tay cho nạn săn bắn trái phép, đẩy động vật quý hiếm đến tuyệt chủng và bị pháp luật nghiêm cấm." },
+          { id: 4, question: "Việc xây dựng quá nhiều nhà máy thủy điện ở thượng nguồn các con sông lớn có thể dẫn đến hệ lụy nào sau đây?", options: ["Làm thay đổi dòng chảy tự nhiên và hệ sinh thái hạ nguồn.", "Giúp ngăn chặn tuyệt đối hiện tượng lũ lụt.", "Tăng diện tích rừng phòng hộ tại địa phương.", "Cải thiện đời sống cho toàn bộ các loài thủy sinh."], correctAnswer: 0, explanation: "Thủy điện chặn dòng làm giảm lượng phù sa, thay đổi dòng chảy, gây sạt lở và ảnh hưởng nghiêm trọng đến hệ sinh thái hạ lưu." },
+          { id: 5, question: "Nhóm các hành vi nào sau đây ĐỀU gây hại cho cảnh quan thiên nhiên và môi trường?", options: ["Sử dụng túi giấy, trồng rừng, phun thuốc trừ sâu sinh học.", "Đốt rơm rạ, khai thác gỗ trái phép, săn bắt động vật quý hiếm.", "Nuôi tôm lồng bè đúng quy hoạch, sử dụng phân bón hữu cơ.", "Xây dựng thủy điện quy mô nhỏ, sử dụng túi nylon phân hủy sinh học."], correctAnswer: 1, explanation: "Đốt rơm rạ (ô nhiễm khí), khai thác gỗ (phá rừng), săn bắt (mất cân bằng sinh thái) đều là hành vi xâm hại môi trường." },
+          { id: 6, question: "Khí nào sau đây là nguyên nhân chính gây ra hiệu ứng nhà kính?", options: ["Oxy (O2)", "Nitơ (N2)", "Carbon dioxide (CO2)", "Hydrogen (H2)"], correctAnswer: 2, explanation: "CO2 (Carbon dioxide) có khả năng giữ nhiệt trong khí quyển, là tác nhân chính gây ra hiện tượng nóng lên toàn cầu." },
+          { id: 7, question: "Ngày Môi trường Thế giới được tổ chức vào ngày nào hàng năm?", options: ["Ngày 5 tháng 6", "Ngày 22 tháng 4", "Ngày 31 tháng 12", "Ngày 1 tháng 1"], correctAnswer: 0, explanation: "Ngày 5/6 được Liên Hợp Quốc chọn làm Ngày Môi trường Thế giới từ năm 1972 để nâng cao nhận thức toàn cầu." },
+          { id: 8, question: "Năng lượng nào sau đây được coi là năng lượng tái tạo?", options: ["Than đá", "Dầu mỏ", "Khí đốt tự nhiên", "Năng lượng mặt trời"], correctAnswer: 3, explanation: "Năng lượng mặt trời là nguồn năng lượng sạch, vô tận và không phát thải khí nhà kính, khác với nhiên liệu hóa thạch." }
+        ];
+
+        const MONEY_LADDER = [200000, 500000, 1000000, 2000000, 5000000, 10000000, 20000000, 40000000];
+
+        // --- STATE ---
+        let state = {
+            currentIdx: 0,
+            selected: null,
+            status: 'selecting', // selecting, locked, correct, wrong
+            lifelines: { fifty: true, phone: true, audience: true },
+            hiddenOptions: [],
+            soundEnabled: true
+        };
+
+        // --- SOUND MANAGER ---
+        const SoundManager = {
+            ctx: null,
+            init: () => {
+                if (!SoundManager.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    SoundManager.ctx = new AudioContext();
+                }
+                if (SoundManager.ctx.state === 'suspended') SoundManager.ctx.resume();
+            },
+            playTone: (freq, type, duration, vol = 0.1) => {
+                if (!state.soundEnabled || !SoundManager.ctx) return;
+                try {
+                    const osc = SoundManager.ctx.createOscillator();
+                    const gain = SoundManager.ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, SoundManager.ctx.currentTime);
+                    gain.gain.setValueAtTime(vol, SoundManager.ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, SoundManager.ctx.currentTime + duration);
+                    osc.connect(gain);
+                    gain.connect(SoundManager.ctx.destination);
+                    osc.start();
+                    osc.stop(SoundManager.ctx.currentTime + duration);
+                } catch (e) { console.error(e); }
+            },
+            playSelect: () => SoundManager.playTone(800, 'sine', 0.1, 0.2),
+            playLock: () => { SoundManager.playTone(400, 'square', 0.3, 0.2); setTimeout(() => SoundManager.playTone(300, 'square', 0.4, 0.2), 150); },
+            playCorrect: () => { 
+                SoundManager.playTone(600, 'triangle', 0.1, 0.3); setTimeout(() => SoundManager.playTone(800, 'triangle', 0.1, 0.3), 100); 
+                setTimeout(() => SoundManager.playTone(1000, 'triangle', 0.4, 0.3), 200); setTimeout(() => SoundManager.playTone(1200, 'triangle', 0.8, 0.2), 300); 
+            },
+            playWrong: () => { 
+                SoundManager.playTone(150, 'sawtooth', 0.4, 0.4); setTimeout(() => SoundManager.playTone(100, 'sawtooth', 0.6, 0.4), 300); 
+            }
+        };
+
+        // --- HELPERS ---
+        const formatMoney = (amount) => new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
+        const getEl = (id) => document.getElementById(id);
+        
+        // --- CORE GAME LOGIC ---
+        function toggleSound() {
+            state.soundEnabled = !state.soundEnabled;
+            getEl('icon-vol-on').classList.toggle('hidden', !state.soundEnabled);
+            getEl('icon-vol-off').classList.toggle('hidden', state.soundEnabled);
+            SoundManager.init();
+        }
+
+        function switchScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+            getEl(screenId).classList.add('active');
+        }
+
+        function startGame() {
+            SoundManager.init();
+            if(state.soundEnabled) SoundManager.playCorrect();
+            
+            state.currentIdx = 0;
+            state.lifelines = { fifty: true, phone: true, audience: true };
+            updateLifelinesUI();
+            resetQuestion();
+            switchScreen('screen-playing');
+            renderLadder();
+        }
+
+        function resetQuestion() {
+            state.selected = null;
+            state.status = 'selecting';
+            state.hiddenOptions = [];
+            renderQuestion();
+            renderActions();
+            renderLadder(); // update active state
+        }
+
+        function renderQuestion() {
+            const q = QUESTION_DATA[state.currentIdx];
+            getEl('q-number').innerText = state.currentIdx + 1;
+            getEl('money-display').innerText = formatMoney(MONEY_LADDER[state.currentIdx]);
+            getEl('question-text').innerText = q.question;
+            
+            const grid = getEl('options-grid');
+            grid.innerHTML = '';
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('div');
+                btn.className = `relative flex items-center group w-full`;
+                
+                // Determine state style
+                let bgClass = "bg-emerald-950";
+                let borderClass = "border-emerald-700";
+                let textClass = "text-emerald-100";
+                let bloomHtml = '';
+
+                if (state.hiddenOptions.includes(idx)) {
+                    btn.classList.add('invisible');
+                }
+                
+                if (state.status === 'correct' && idx === q.correctAnswer) {
+                    bgClass = "bg-green-500";
+                    borderClass = "border-white";
+                    textClass = "text-white font-bold shadow-lg";
+                    bloomHtml = `<div class="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 z-20">
+                                   <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-pink-300 animate-bloom drop-shadow-[0_0_10px_rgba(244,114,182,0.8)]"><circle cx="12" cy="12" r="3"/><path d="M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5"/><path d="M12 7.5A4.5 4.5 0 1 1 16.5 12 4.5 4.5 0 1 1 12 16.5 4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5"/><path d="M7.5 12A4.5 4.5 0 1 1 12 7.5 4.5 4.5 0 1 1 16.5 12 4.5 4.5 0 1 1 12 16.5 4.5 4.5 0 1 1 7.5 12"/><path d="M16.5 12A4.5 4.5 0 1 1 12 16.5 4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5 4.5 4.5 0 1 1 16.5 12"/></svg>
+                                 </div>`;
+                } else if (state.status === 'wrong' && idx === state.selected) {
+                    bgClass = "bg-red-700";
+                    borderClass = "border-red-300";
+                } else if (state.status === 'wrong' && idx === q.correctAnswer) {
+                    bgClass = "bg-green-500";
+                    borderClass = "border-white";
+                    textClass = "text-white font-bold";
+                } else if (idx === state.selected) {
+                    bgClass = "bg-yellow-600";
+                    borderClass = "border-white";
+                    textClass = "text-white font-bold";
+                } else {
+                    if (state.status === 'selecting') {
+                        bgClass = "bg-emerald-900/90 hover:bg-emerald-800 cursor-pointer hover:shadow-[0_0_15px_rgba(52,211,153,0.4)]";
+                        borderClass = "border-emerald-600 hover:border-yellow-400";
+                    } else {
+                        bgClass = "bg-emerald-950 opacity-60";
+                    }
+                }
+
+                btn.innerHTML = `
+                    <div class="hidden md:block w-full h-[2px] absolute top-1/2 left-0 -z-10 bg-emerald-800 ${state.status !== 'selecting' && idx !== state.selected ? 'opacity-50' : ''}"></div>
+                    <button onclick="selectOption(${idx})" ${state.status !== 'selecting' ? 'disabled' : ''} 
+                        class="relative w-full py-3 px-8 md:py-4 md:px-12 transition-all duration-200 flex items-center text-left clip-hexagon ${bgClass} ${textClass}">
+                        <div class="absolute inset-0 border-2 pointer-events-none clip-hexagon ${borderClass}"></div>
+                        <span class="font-bold text-yellow-400 mr-3 text-xl">${String.fromCharCode(65 + idx)}.</span>
+                        <span class="text-sm md:text-lg leading-tight font-medium relative z-10">${opt}</span>
+                        ${bloomHtml}
+                    </button>
+                `;
+                grid.appendChild(btn);
+            });
+        }
+
+        function renderLadder() {
+            const list = getEl('money-ladder');
+            list.innerHTML = '';
+            MONEY_LADDER.forEach((amt, idx) => {
+                const li = document.createElement('li');
+                const isActive = idx === state.currentIdx;
+                const isPassed = idx < state.currentIdx;
+                const isMilestone = idx === 4 || idx === 7;
+                
+                let liClass = "flex justify-between items-center w-56 px-4 py-1 rounded transition-all duration-300 ";
+                if (isActive) liClass += "bg-gradient-to-r from-yellow-600 to-yellow-500 text-white font-bold scale-110 shadow-[0_0_15px_rgba(234,179,8,0.5)] border-y border-white my-1 z-10";
+                else if (isPassed) liClass += "text-emerald-500 opacity-60";
+                else if (isMilestone) liClass += "text-white font-bold";
+                else liClass += "text-emerald-300";
+
+                li.className = liClass;
+                li.innerHTML = `
+                    <span class="text-xs font-bold mr-4">${idx + 1}</span>
+                    <span class="font-mono text-lg ${isActive ? 'text-black' : ''}">${formatMoney(amt).replace(' ₫', '')}</span>
+                    ${isActive ? '<div class="w-2 h-2 rounded-full bg-white animate-ping ml-2"></div>' : ''}
+                `;
+                list.appendChild(li);
+            });
+        }
+
+        function selectOption(idx) {
+            if (state.status !== 'selecting') return;
+            state.selected = idx;
+            SoundManager.playSelect();
+            renderQuestion();
+            renderActions();
+        }
+
+        function confirmAnswer() {
+            if (state.selected === null) return;
+            state.status = 'locked';
+            SoundManager.playLock();
+            renderQuestion();
+            renderActions();
+
+            setTimeout(() => {
+                const q = QUESTION_DATA[state.currentIdx];
+                if (state.selected === q.correctAnswer) {
+                    SoundManager.playCorrect();
+                    state.status = 'correct';
+                    renderQuestion();
+                    renderActions();
+                    
+                    setTimeout(() => {
+                        if (state.currentIdx < QUESTION_DATA.length - 1) {
+                            state.currentIdx++;
+                            resetQuestion();
+                        } else {
+                            showResult(true);
+                        }
+                    }, 5000);
+                } else {
+                    SoundManager.playWrong();
+                    state.status = 'wrong';
+                    renderQuestion();
+                    renderActions();
+                    setTimeout(() => showResult(false), 4000);
+                }
+            }, 2000);
+        }
+
+        function renderActions() {
+            const container = getEl('actions-area');
+            container.innerHTML = '';
+            
+            if (state.status === 'selecting' && state.selected !== null) {
+                container.innerHTML = `
+                    <button onclick="confirmAnswer()" class="px-8 py-3 bg-gradient-to-r from-yellow-600 via-yellow-400 to-yellow-600 text-black font-bold uppercase tracking-wider rounded border border-white shadow-[0_0_20px_rgba(250,204,21,0.6)] animate-bounce hover:scale-105 transition-transform cursor-pointer">
+                        Chốt đáp án
+                    </button>`;
+            } else if (state.status === 'correct' || state.status === 'wrong') {
+                const q = QUESTION_DATA[state.currentIdx];
+                const isCorrect = state.status === 'correct';
+                container.innerHTML = `
+                    <div class="px-6 py-4 bg-emerald-900/90 border-l-4 border-yellow-500 backdrop-blur-md rounded-r text-left w-full mx-4 shadow-xl border-y border-r border-emerald-700">
+                       <p class="text-yellow-400 font-bold mb-1 flex items-center gap-2">
+                         ${isCorrect ? '✅' : '❌'} GIẢI THÍCH:
+                       </p>
+                       <p class="text-emerald-100 text-sm md:text-lg leading-relaxed">${q.explanation}</p>
+                       <div class="w-full bg-emerald-800 h-1 mt-3 rounded overflow-hidden">
+                            <div class="h-full bg-yellow-500 animate-progress"></div>
+                       </div>
+                       <p class="text-xs text-emerald-400 mt-1 text-right">Tự động chuyển câu sau 5s...</p>
+                    </div>`;
+            }
+        }
+
+        function showResult(isVictory) {
+            switchScreen('screen-result');
+            getEl('result-icon').innerText = isVictory ? '🌳' : '🍂';
+            getEl('result-title').innerText = isVictory ? 'Đại Sứ Môi Trường!' : 'Cần Nỗ Lực Thêm';
+            getEl('result-title').className = `text-4xl font-black uppercase mb-2 ${isVictory ? 'text-yellow-400' : 'text-gray-400'}`;
+            
+            let money = "0 ₫";
+            if (isVictory) money = formatMoney(MONEY_LADDER[MONEY_LADDER.length - 1]);
+            else if (state.currentIdx > 0) money = formatMoney(MONEY_LADDER[state.currentIdx - 1]);
+            
+            getEl('result-money').innerText = money;
+        }
+
+        // --- LIFELINES ---
+        function updateLifelinesUI() {
+            ['fifty', 'phone', 'audience'].forEach(type => {
+                const btn = getEl(`btn-${type}`);
+                if (!state.lifelines[type]) {
+                    btn.classList.add('opacity-30', 'grayscale', 'cursor-not-allowed');
+                    btn.onclick = null;
+                } else {
+                    btn.classList.remove('opacity-30', 'grayscale', 'cursor-not-allowed');
+                }
+            });
+        }
+
+        function useFiftyFifty() {
+            if (!state.lifelines.fifty || state.status !== 'selecting') return;
+            const q = QUESTION_DATA[state.currentIdx];
+            const wrong = q.options.map((_, i) => i).filter(i => i !== q.correctAnswer);
+            state.hiddenOptions = wrong.sort(() => 0.5 - Math.random()).slice(0, 2);
+            state.lifelines.fifty = false;
+            SoundManager.playSelect();
+            updateLifelinesUI();
+            renderQuestion();
+        }
+
+        function usePhoneFriend() {
+            if (!state.lifelines.phone || state.status !== 'selecting') return;
+            const q = QUESTION_DATA[state.currentIdx];
+            const isCorrect = Math.random() < 0.8;
+            const ans = isCorrect ? q.correctAnswer : (q.correctAnswer + 1) % 4;
+            const char = String.fromCharCode(65 + ans);
+            
+            openModal("Gọi điện cho người thân", `
+                <div class="text-center p-4">
+                  <div class="text-6xl mb-4 animate-bounce">📱</div>
+                  <p class="text-lg text-emerald-200">Đang kết nối với chuyên gia môi trường...</p>
+                  <div class="mt-4 italic text-xl text-yellow-300 p-4 bg-emerald-900/50 rounded-lg border border-emerald-500/30">
+                    "Alo? Theo tớ nghĩ thì đáp án đúng là <strong>${char}</strong> cậu nhé! Mấy kiến thức này tớ vừa đọc trên báo xong."
+                  </div>
+                </div>
+            `);
+            state.lifelines.phone = false;
+            SoundManager.playSelect();
+            updateLifelinesUI();
+        }
+
+        function useAskAudience() {
+            if (!state.lifelines.audience || state.status !== 'selecting') return;
+            const q = QUESTION_DATA[state.currentIdx];
+            const correctPercent = 60 + Math.floor(Math.random() * 20);
+            let remaining = 100 - correctPercent;
+            
+            let stats = [0,0,0,0];
+            stats[q.correctAnswer] = correctPercent;
+            
+            // Distribute remaining
+            const otherIndices = [0,1,2,3].filter(i => i !== q.correctAnswer && !state.hiddenOptions.includes(i));
+            if(otherIndices.length > 0) {
+                 otherIndices.forEach((idx, i) => {
+                     if (i === otherIndices.length -1) stats[idx] = remaining;
+                     else {
+                         let take = Math.floor(Math.random() * remaining);
+                         stats[idx] = take;
+                         remaining -= take;
+                     }
+                 });
+            } else {
+                 stats[q.correctAnswer] += remaining;
+            }
+
+            const bars = stats.map((pct, i) => `
+                <div class="flex flex-col items-center w-12 group">
+                  <span class="mb-2 text-white font-bold text-sm">${pct}%</span>
+                  <div class="w-full rounded-t-sm transition-all duration-1000 ease-out relative ${i === q.correctAnswer ? 'bg-green-500' : 'bg-emerald-700'}" style="height: ${pct*1.5}px"></div>
+                  <div class="mt-2 font-bold text-yellow-400 text-lg border-t border-emerald-600 w-full text-center pt-1">${String.fromCharCode(65+i)}</div>
+                </div>
+            `).join('');
+
+            openModal("Hỏi ý kiến khán giả", `<div class="flex justify-center items-end space-x-4 h-64 px-4 pb-4 bg-emerald-900 rounded-lg border border-emerald-700 mt-4">${bars}</div>`);
+            
+            state.lifelines.audience = false;
+            SoundManager.playSelect();
+            updateLifelinesUI();
+        }
+
+        // --- MODAL SYSTEM ---
+        function openModal(title, html) {
+            getEl('modal-title').innerText = title;
+            getEl('modal-body').innerHTML = html;
+            getEl('modal').classList.remove('hidden');
+        }
+        function closeModal() {
+            getEl('modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
